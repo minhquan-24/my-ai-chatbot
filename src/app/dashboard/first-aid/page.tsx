@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Flame, AlertTriangle, Droplet, Wind, ChevronDown, ChevronUp, Stethoscope } from "lucide-react";
+import { Flame, AlertTriangle, Droplet, Wind, ChevronDown, ChevronUp, Stethoscope, Search } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+
 
 export default function FirstAidPage() {
   const[openIndex, setOpenIndex] = useState<number | null>(0);
@@ -51,55 +53,121 @@ export default function FirstAidPage() {
     }
   ];
 
-  return (
+    return (
     <div className="p-4 md:p-8 max-w-4xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 flex items-center gap-3 mb-2">
-          <Stethoscope className="text-red-600 w-8 h-8" />
-          Cẩm nang Sơ cứu Khẩn cấp
-        </h1>
-        <p className="text-gray-500">
-          Hướng dẫn xử lý nhanh các tình huống tai nạn thường gặp. Hãy giữ bình tĩnh và thao tác đúng cách trước khi y bác sĩ tới.
-        </p>
-      </div>
+      <motion.div 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-12"
+      >
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <h1 className="text-4xl font-extrabold text-slate-900 flex items-center gap-3 mb-3">
+              <div className="p-2.5 bg-red-100 rounded-2xl">
+                <Stethoscope className="text-red-600 w-8 h-8" />
+              </div>
+              Phản ứng Nhanh
+            </h1>
+            <p className="text-slate-500 text-lg max-w-xl leading-relaxed">
+              Hướng dẫn xử lý nhanh các tình huống tai nạn thường gặp. Hãy giữ bình tĩnh và thao tác đúng cách.
+            </p>
+          </div>
+          <div className="relative group">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+            <input 
+              type="text" 
+              placeholder="Tìm kiếm hướng dẫn..." 
+              className="pl-12 pr-6 py-3.5 bg-white border border-slate-100 rounded-2xl shadow-sm outline-none focus:ring-4 focus:ring-blue-50 focus:border-blue-200 transition-all w-full md:w-72"
+            />
+          </div>
+        </div>
+      </motion.div>
 
       <div className="space-y-4">
         {guides.map((guide, index) => (
-          <div 
+          <motion.div 
             key={index} 
-            className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: index * 0.1 }}
+            className={`rounded-3xl border transition-all duration-300 overflow-hidden ${
+              openIndex === index 
+                ? "bg-white border-blue-100 shadow-xl shadow-blue-500/5" 
+                : "bg-white/70 border-slate-100 shadow-sm hover:border-slate-200"
+            }`}
           >
             <button
               onClick={() => setOpenIndex(openIndex === index ? null : index)}
-              className="w-full px-6 py-5 flex items-center justify-between bg-white hover:bg-gray-50 transition-colors"
+              className="w-full px-8 py-6 flex items-center justify-between transition-colors"
             >
-              <div className="flex items-center gap-4">
-                <div className="p-2 bg-gray-50 rounded-xl">
+              <div className="flex items-center gap-5">
+                <motion.div 
+                  animate={{ 
+                    scale: openIndex === index ? 1.1 : 1,
+                    rotate: openIndex === index ? [0, -10, 10, 0] : 0
+                  }}
+                  className={`p-3 rounded-2xl transition-colors ${openIndex === index ? 'bg-slate-900 text-white' : 'bg-slate-50'}`}
+                >
                   {guide.icon}
-                </div>
-                <h3 className="text-lg font-bold text-gray-800 text-left">{guide.title}</h3>
+                </motion.div>
+                <h3 className={`text-xl font-bold transition-colors ${openIndex === index ? 'text-slate-900' : 'text-slate-700'}`}>
+                  {guide.title}
+                </h3>
               </div>
-              {openIndex === index ? <ChevronUp className="w-5 h-5 text-gray-400" /> : <ChevronDown className="w-5 h-5 text-gray-400" />}
+              <motion.div
+                animate={{ rotate: openIndex === index ? 180 : 0 }}
+                transition={{ type: "spring", stiffness: 200, damping: 20 }}
+              >
+                <ChevronDown className={`w-6 h-6 ${openIndex === index ? 'text-slate-900' : 'text-slate-400'}`} />
+              </motion.div>
             </button>
             
-            {openIndex === index && (
-              <div className="px-6 py-5 bg-red-50/30 border-t border-gray-100">
-                <ul className="space-y-3">
-                  {guide.content.map((step, stepIndex) => (
-                    <li key={stepIndex} className="text-gray-700 font-medium">
-                      {step}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-5 p-3 bg-red-100 text-red-700 rounded-lg text-sm font-bold flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4" />
-                  Ghi nhớ: Luôn gọi 115 trong các trường hợp nguy hiểm đến tính mạng!
-                </div>
-              </div>
-            )}
-          </div>
+            <AnimatePresence>
+              {openIndex === index && (
+                <motion.div 
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                >
+                  <div className="px-8 pb-8 pt-2">
+                    <div className="bg-slate-50/80 rounded-[24px] p-8 border border-slate-100">
+                      <ul className="space-y-4">
+                        {guide.content.map((step, stepIndex) => (
+                          <motion.li 
+                            initial={{ x: -10, opacity: 0 }}
+                            animate={{ x: 0, opacity: 1 }}
+                            transition={{ delay: stepIndex * 0.1 }}
+                            key={stepIndex} 
+                            className="flex gap-3 text-slate-700 leading-relaxed font-medium"
+                          >
+                            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white border border-slate-200 flex items-center justify-center text-xs font-bold text-slate-400">
+                              {stepIndex + 1}
+                            </span>
+                            {step.split(". ")[1]}
+                          </motion.li>
+                        ))}
+                      </ul>
+                      <motion.div 
+                        initial={{ scale: 0.95, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ delay: 0.4 }}
+                        className="mt-8 p-4 bg-red-50 text-red-600 rounded-2xl text-sm font-bold flex items-center gap-3 border border-red-100"
+                      >
+                        <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center shadow-sm shrink-0">
+                          <AlertTriangle className="w-5 h-5" />
+                        </div>
+                        <p>Ghi nhớ: Luôn gọi 115 trong các trường hợp nguy hiểm đến tính mạng!</p>
+                      </motion.div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.div>
         ))}
       </div>
     </div>
   );
+
 }

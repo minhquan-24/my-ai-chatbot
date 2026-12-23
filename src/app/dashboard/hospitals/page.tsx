@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Search, MapPin, Navigation } from "lucide-react";
+import { Search, MapPin, Navigation, Sparkles, Locate } from "lucide-react";
+import { motion } from "motion/react";
+
 
 export default function HospitalsPage() {
   const [address, setAddress] = useState("");
@@ -18,56 +20,106 @@ export default function HospitalsPage() {
     window.open(mapsUrl, "_blank");
   };
 
-  return (
-    <div className="p-4 md:p-8 max-w-5xl mx-auto">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-800 flex items-center gap-3 mb-2">
-          <MapPin className="text-green-600 w-8 h-8" />
-          Tra cứu Cơ sở Y tế
+    return (
+    <div className="p-4 md:p-8 max-w-6xl mx-auto">
+      <motion.div 
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mb-10"
+      >
+        <h1 className="text-4xl font-extrabold text-slate-900 flex items-center gap-3 mb-3">
+          <div className="p-2.5 bg-emerald-100 rounded-2xl">
+            <MapPin className="text-emerald-600 w-8 h-8" />
+          </div>
+          Bản đồ Y tế
         </h1>
-        <p className="text-gray-500">Nhập khu vực của bạn để tìm bệnh viện. Chọn "Chỉ đường chi tiết" để mở ứng dụng Bản đồ.</p>
-      </div>
+        <p className="text-slate-500 text-lg">Tìm kiếm các cơ sở y tế, bệnh viện và nhà thuốc uy tín trong khu vực của bạn.</p>
+      </motion.div>
 
-      <div className="flex gap-2 mb-6">
-        <div className="flex-1 relative">
-          <MapPin className="absolute left-4 top-3.5 text-gray-400 w-5 h-5" />
+      <motion.div 
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+        className="flex flex-col md:flex-row gap-4 mb-8"
+      >
+        <div className="flex-1 relative group">
+          <div className="absolute left-5 top-1/2 -translate-y-1/2 p-1 bg-slate-100 rounded-lg group-focus-within:bg-emerald-500 group-focus-within:text-white transition-all">
+            <MapPin className="w-5 h-5" />
+          </div>
           <input 
             type="text" 
             value={address}
             onChange={(e) => setAddress(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-            placeholder="Ví dụ: Quận 10, TP Hồ Chí Minh..." 
-            className="w-full pl-12 pr-4 py-3 rounded-xl text-gray-800 border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-200 outline-none transition-all shadow-sm"
+            placeholder="Nhập quận, huyện hoặc tên đường..." 
+            className="w-full pl-16 pr-6 py-4.5 rounded-[24px] text-slate-800 border border-slate-100 bg-white focus:ring-4 focus:ring-emerald-50 focus:border-emerald-200 outline-none transition-all shadow-sm text-lg"
           />
         </div>
-        <button 
-          onClick={handleSearch}
-          className="px-6 py-3 bg-green-600 hover:bg-green-700 text-white font-medium rounded-xl transition-colors shadow-md flex items-center gap-2"
-        >
-          <Search className="w-5 h-5" />
-          <span className="hidden md:inline">Tìm kiếm</span>
-        </button>
-      </div>
+        
+        <div className="flex gap-3">
+          <motion.button 
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={handleSearch}
+            className="flex-1 md:flex-none px-8 py-4.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-[24px] transition-all shadow-xl shadow-slate-200 flex items-center justify-center gap-2"
+          >
+            <Search className="w-5 h-5" />
+            Tìm kiếm
+          </motion.button>
+          
+          <motion.button 
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={openGoogleMaps}
+            className="p-4.5 bg-white text-emerald-600 border border-slate-100 rounded-[24px] shadow-sm hover:border-emerald-200 transition-all flex items-center justify-center"
+            title="Mở Google Maps"
+          >
+            <Navigation className="w-6 h-6" />
+          </motion.button>
+        </div>
+      </motion.div>
 
-      <div className="mb-4 flex justify-end">
-        <button 
-          onClick={openGoogleMaps}
-          className="flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-600 hover:bg-blue-100 font-medium rounded-lg transition-colors border border-blue-200"
-        >
-          <Navigation className="w-4 h-4" />
-          Xem danh sách & Chỉ đường chi tiết
-        </button>
-      </div>
-
-      <div className="bg-white p-2 rounded-2xl shadow-sm border border-gray-100 h-[60vh] min-h-[400px]">
+      <motion.div 
+        initial={{ opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 0.2 }}
+        className="relative bg-white p-3 rounded-[40px] shadow-2xl shadow-slate-200/50 border border-slate-100 h-[65vh] min-h-[450px] group"
+      >
+        <div className="absolute top-8 right-8 z-10">
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5 }}
+            className="bg-white/90 backdrop-blur-md px-4 py-3 rounded-2xl shadow-lg border border-white/50 flex items-center gap-3"
+          >
+            <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-sm font-bold text-slate-700">Đang hiển thị khu vực: {address || "Hiện tại"}</span>
+          </motion.div>
+        </div>
+        
         <iframe
           width="100%"
           height="100%"
-          className="rounded-xl border-none"
+          className="rounded-[32px] border-none grayscale-[0.2] hover:grayscale-0 transition-all duration-700"
           src={`https://maps.google.com/maps?q=${encodeURIComponent(searchQuery)}&t=&z=14&ie=UTF8&iwloc=&output=embed`}
           allowFullScreen
         ></iframe>
-      </div>
+        
+        <div className="absolute bottom-10 left-10 z-10 pointer-events-none">
+          <div className="p-4 bg-slate-900/10 backdrop-blur-sm rounded-2xl border border-white/20">
+            <div className="flex items-center gap-2 text-white">
+              <Locate className="w-4 h-4" />
+              <span className="text-xs font-medium uppercase tracking-widest">Live Map View</span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+      
+      <p className="mt-6 text-center text-slate-400 text-sm flex items-center justify-center gap-2">
+        <Sparkles className="w-4 h-4 text-amber-400" />
+        Sử dụng dữ liệu từ Google Maps Real-time
+      </p>
     </div>
   );
+
 }

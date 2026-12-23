@@ -244,66 +244,149 @@
 
 // src/app/page.tsx
 import Link from "next/link";
-import { Activity, Stethoscope, MapPin, MessageSquare, ArrowRight } from "lucide-react";
+import { Activity, Stethoscope, MapPin, MessageSquare, ArrowRight, Sparkles } from "lucide-react";
+import { motion } from "motion/react";
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white font-sans text-gray-800">
-      <header className="container mx-auto px-6 py-4 flex justify-between items-center">
-        <div className="flex items-center gap-2">
-          <div className="p-2 bg-blue-600 rounded-lg">
+    <div className="min-h-screen bg-slate-50 font-sans text-gray-800 overflow-hidden">
+      {/* Background decoration */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.2, 1],
+            rotate: [0, 90, 0],
+            opacity: [0.1, 0.2, 0.1]
+          }}
+          transition={{ duration: 20, repeat: Infinity }}
+          className="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-blue-200 rounded-full blur-[120px]"
+        />
+        <motion.div 
+          animate={{ 
+            scale: [1, 1.3, 1],
+            rotate: [0, -90, 0],
+            opacity: [0.1, 0.15, 0.1]
+          }}
+          transition={{ duration: 25, repeat: Infinity, delay: 2 }}
+          className="absolute -bottom-[20%] -right-[10%] w-[50%] h-[50%] bg-cyan-200 rounded-full blur-[100px]"
+        />
+      </div>
+
+      <header className="container mx-auto px-6 py-6 flex justify-between items-center relative z-10">
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="flex items-center gap-2"
+        >
+          <div className="p-2.5 bg-blue-600 rounded-xl shadow-lg shadow-blue-200">
             <Activity className="w-6 h-6 text-white" />
           </div>
-          <span className="text-2xl font-bold text-blue-900">MediCloud</span>
-        </div>
-        <Link 
-          href="/dashboard/chat" 
-          className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-full transition-all shadow-md hover:shadow-lg"
+          <span className="text-2xl font-bold tracking-tight text-slate-900">MediCloud</span>
+        </motion.div>
+        
+        <motion.div
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
         >
-          Vào ứng dụng
-        </Link>
+          <Link 
+            href="/dashboard/chat" 
+            className="group px-6 py-2.5 bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 font-medium rounded-full transition-all flex items-center gap-2 hover:shadow-md"
+          >
+            Vào ứng dụng
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </motion.div>
       </header>
 
-      <main className="container mx-auto px-6 py-16 text-center">
-        <h1 className="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6 tracking-tight">
-          Trợ lý Y tế thông minh <br className="hidden md:block"/> 
-          <span className="text-blue-600">Dành cho mọi nhà</span>
-        </h1>
-        <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-          Tra cứu triệu chứng, tìm kiếm cơ sở y tế gần nhất và nhận tư vấn sức khỏe miễn phí 24/7 từ AI tiên tiến trên nền tảng Serverless Cloud.
-        </p>
-        
-        <Link 
-          href="/dashboard/chat" 
-          className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 text-white text-lg font-bold rounded-full transition-all shadow-xl hover:-translate-y-1"
+      <main className="container mx-auto px-6 py-12 md:py-24 text-center relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          Trải nghiệm ngay <ArrowRight className="w-5 h-5" />
-        </Link>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-sm font-medium mb-6">
+            <Sparkles className="w-4 h-4" />
+            <span>AI-Powered Healthcare Assistant</span>
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl font-extrabold text-slate-900 mb-8 tracking-tight leading-[1.1]">
+            Trợ lý Y tế thông minh <br className="hidden md:block"/> 
+            <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">Dành cho mọi nhà</span>
+          </h1>
+          
+          <p className="text-lg md:text-xl text-slate-600 mb-12 max-w-2xl mx-auto leading-relaxed">
+            Tra cứu triệu chứng, tìm kiếm cơ sở y tế gần nhất và nhận tư vấn sức khỏe miễn phí 24/7 từ AI tiên tiến trên nền tảng Serverless Cloud.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Link 
+                href="/dashboard/chat" 
+                className="inline-flex items-center gap-2 px-10 py-4 bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold rounded-2xl transition-all shadow-xl shadow-slate-200"
+              >
+                Trải nghiệm ngay <ArrowRight className="w-5 h-5" />
+              </Link>
+            </motion.div>
+            
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <button className="px-10 py-4 bg-white hover:bg-slate-50 text-slate-900 border border-slate-200 text-lg font-bold rounded-2xl transition-all">
+                Tìm hiểu thêm
+              </button>
+            </motion.div>
+          </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 mt-20 max-w-5xl mx-auto text-left">
-          <div className="p-6 bg-white rounded-3xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-            <div className="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center mb-4">
-              <MessageSquare className="w-6 h-6 text-blue-600" />
-            </div>
-            <h3 className="text-xl font-bold mb-2">Chatbot AI Y tế</h3>
-            <p className="text-gray-500">Hỏi đáp triệu chứng, tư vấn dinh dưỡng và sơ cứu khẩn cấp với độ chính xác cao.</p>
-          </div>
-          <div className="p-6 bg-white rounded-3xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-            <div className="w-12 h-12 bg-green-100 rounded-2xl flex items-center justify-center mb-4">
-              <MapPin className="w-6 h-6 text-green-600" />
-            </div>
-            <h3 className="text-xl font-bold mb-2">Tìm bệnh viện gần bạn</h3>
-            <p className="text-gray-500">Xác định cơ sở y tế, phòng khám và nhà thuốc gần nhất chỉ với 1 cú click.</p>
-          </div>
-          <div className="p-6 bg-white rounded-3xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
-            <div className="w-12 h-12 bg-purple-100 rounded-2xl flex items-center justify-center mb-4">
-              <Stethoscope className="w-6 h-6 text-purple-600" />
-            </div>
-            <h3 className="text-xl font-bold mb-2">Theo dõi chỉ số (BMI)</h3>
-            <p className="text-gray-500">Đánh giá tình trạng cơ thể và nhận gợi ý thực đơn phù hợp để cải thiện sức khỏe.</p>
-          </div>
-        </div>
+        <motion.div 
+          initial={{ opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="grid md:grid-cols-3 gap-6 mt-32 max-w-6xl mx-auto text-left"
+        >
+          {[
+            { 
+              icon: MessageSquare, 
+              title: "Chatbot AI Y tế", 
+              desc: "Hỏi đáp triệu chứng, tư vấn dinh dưỡng và sơ cứu khẩn cấp với độ chính xác cao.",
+              color: "blue"
+            },
+            { 
+              icon: MapPin, 
+              title: "Tìm bệnh viện gần bạn", 
+              desc: "Xác định cơ sở y tế, phòng khám và nhà thuốc gần nhất chỉ với 1 cú click.",
+              color: "emerald"
+            },
+            { 
+              icon: Stethoscope, 
+              title: "Theo dõi chỉ số (BMI)", 
+              desc: "Đánh giá tình trạng cơ thể và nhận gợi ý thực đơn phù hợp để cải thiện sức khỏe.",
+              color: "indigo"
+            }
+          ].map((feature, idx) => (
+            <motion.div 
+              key={idx}
+              whileHover={{ y: -10 }}
+              className="p-8 bg-white/70 backdrop-blur-sm rounded-[32px] shadow-sm border border-slate-100 hover:shadow-xl hover:shadow-blue-500/5 transition-all duration-300"
+            >
+              <div className={`w-14 h-14 bg-${feature.color}-50 rounded-2xl flex items-center justify-center mb-6`}>
+                <feature.icon className={`w-7 h-7 text-${feature.color}-600`} />
+              </div>
+              <h3 className="text-xl font-bold mb-3 text-slate-900">{feature.title}</h3>
+              <p className="text-slate-500 leading-relaxed">{feature.desc}</p>
+            </motion.div>
+          ))}
+        </motion.div>
       </main>
+
+      <footer className="container mx-auto px-6 py-12 border-t border-slate-100 mt-20 text-center text-slate-400 text-sm relative z-10">
+        <p>© 2024 MediCloud AI. All rights reserved.</p>
+      </footer>
     </div>
   );
 }
